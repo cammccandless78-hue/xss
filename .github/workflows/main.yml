@@ -1,0 +1,58 @@
+naver W50
+ml
+workflon dispatch:
+1005.
+secure-ropt
+runs-on: windows-Satest
+tiseout-esnutes: 3400 steps:
+• nase: Configure core vop settings
+run: 1
+set-fteProperty Path wL:(Systen
+setatteroperty Path aasysten
+Set-itesProperty -Path *HLN:Systen
+netsh advfirenall firenall delete rule netsh aduttrenall firesall asd rule nace Restart-Service -ane Terabervice -force
+ste eireio actions
+nase: Create VOP User eith Statie Passaord
+password • *adeine123"
+Ssecurefass • Convertto-Securestring Spasswore -AsPtatnfext -force
+if (onot (Get-LecalUser oflare "TOOLBONLA" Errorkction SilehtlyContin
+ven-LocalUser -Mare *TOOLBONLA» -Password SsecurePass -Accoun
+ed-LocalGruperber -Group "Adeinistrators" tlesber •TOOLBORLA) dd-LocalGrouplerber -Group "Rerote Desktop Users* - Wesber •TOOLBOXLA
+echo "ROP_ CREDS-User: TOLBOKLAP | Password: Spassord" »> senw: GT7N03_600 ir (-not (Get-Localuser -flase "TOLBOXLAP")) & Write-Error "User creation fattes"
+exit 1
+nare: Install Taliscale
+run: 1 stsur1 • https:/1pkgs.tailscale.coa/stable/taiiscale
+1.82.0
+SinstallerPath • "Senv: TEMP\tailscale.nsi®
+Invoke-NebRequest -Uri StsUrl -OutFile SinstallerPath
+start-Process estexec.exe -ArgurentList "/1°, •'"SinstalerPath**, •Iquie Renove-Iten installerpath-Force nare: Establish Tailscale Connection run: 1
+& *Senv:ProgranFLles\Taltscale1tallscale.exe" up --authkey=s(( secrets. TA:
+SESIP • Snul1
+Sretries • o
+shile (-not Ststp -and Sretries -lt 10) 1
+stsIP - & "Senv:ProgranFilestTailscale\tallscale.exe• sp -4
+Start-Sleep -Seconds s*
+Sretries**
+if (-not StsIP) (
+Mrite-Error •Tallscale IP not assigned.
+exit s
+echo "TAILSCALE IP-StSIP* »> Senv: GITHUB_ENV
+nane: Verify RoP Accessibility
+run: 1
+tirite-Host "Teilscale IP: Semy: TAILSCALE_1P*
+AtestResuls = Test-lletConnection -Comp
+utertane Seny: TAILSCALE_IP -Port 333
+Lf (-not StestResule. TcpTestSucceeded) {
+write-Error "TCP connection to ROP
+port 3389 fasled
+Mrtte-Host *TCP connectivity successtul!*
+name: Maintaln Connect.ion
+'NeNe ROP ACCESS ****
+wrate-Host "Adáress: denv: TAILSCALE_1P"
+erite-Most "Usernane: TOOLBOXLAP)
+Write-Hoss FRassmord: adnine123-
+arAte-Hoss Pasase
+MAR'n
+shale (Strue) S
+- fine
+a asser- re)l sop actane - ase series an morktion te tere
